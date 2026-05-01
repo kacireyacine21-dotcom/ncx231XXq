@@ -1,0 +1,197 @@
+
+/* --- الإعدادات العامة والخطوط --- */
+:root {
+    --bg-dark: #121212; /* أسود فخم جداً للكلفية */
+    --bg-card: #1e1e1e; /* أسود أخف قليلاً للكروت */
+    --gold: #c8a2c8; /* ذهبي خافت ملكي (أفضل من الأصفر الفاقع) */
+    --gold-dim: #a68a6d; /* ذهبي باهت للنصوص */
+    --text-main: #e0e0e0; /* رمادي فاتح مريح للعين */
+    --text-muted: #aaaaaa; /* رمادي باهت للوصف */
+    --font-royal: 'Amiri', serif; /* خط للعنوانين */
+    --font-main: 'Cairo', sans-serif; /* خط للنصوص العامة */
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    font-family: var(--font-main);
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* --- قسم الهيدر (خلفية صورة حقيقية) --- */
+header {
+    height: 80vh; /* يأخذ معظم الشاشة كبداية */
+    background-image: url('https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?q=80&w=2000'); /* صورة حقيقية لمقهى فخم */
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed; /* تأثير Parallax (الصورة تبقى ثابتة عند التمرير) */
+    position: relative;
+}
+
+header .overlay {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.3), rgba(18,18,18,1)); /* تدرج أسود لدمج الهيدر مع المحتوى */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.header-content h1 {
+    font-family: var(--font-royal);
+    font-size: 5rem;
+    color: var(--gold);
+    margin: 0;
+    text-shadow: 2px 2px 10px rgba(0,0,0,0.8);
+}
+
+.separator {
+    color: var(--gold-dim);
+    font-size: 2rem;
+    margin: 15px 0;
+}
+
+.header-content p {
+    font-size: 1.5rem;
+    color: var(--text-main);
+    font-weight: 300;
+}
+
+/* --- الحاوية الرئيسية --- */
+.container {
+    max-width: 1200px;
+    margin: -100px auto 50px; /* تداخل المحتوى مع الهيدر */
+    padding: 0 20px;
+    position: relative;
+    z-index: 10;
+}
+
+/* --- عنوان القائمة --- */
+.menu-header {
+    text-align: center;
+    margin-bottom: 60px;
+    background: rgba(30,30,30,0.8);
+    padding: 30px;
+    border-radius: 15px;
+    backdrop-filter: blur(10px); /* تأثير زجاجي ضبابي */
+    border: 1px solid rgba(200,162,200,0.1);
+}
+
+.menu-header h2 {
+    font-family: var(--font-royal);
+    font-size: 3rem;
+    color: var(--gold);
+    margin: 0;
+}
+
+.menu-header p {
+    color: var(--gold-dim);
+    font-size: 1.1rem;
+    margin-top: 10px;
+}
+
+/* --- شبكة الكروت (Grid) --- */
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); /* يتكيف تلقائياً مع حجم الشاشة */
+    gap: 30px;
+}
+
+/* --- تصميم الكارت الواحد الفخم --- */
+.menu-card {
+    background-color: var(--bg-card);
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid transparent;
+}
+
+.menu-card:hover {
+    transform: translateY(-10px); /* تأثير حركة عند مرور الماوس */
+    box-shadow: 0 15px 30px rgba(200,162,200,0.1);
+    border-color: rgba(200,162,200,0.2);
+}
+
+.card-image {
+    height: 220px;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+}
+
+/* إضافة طبقة تدرج أسود خفيفة أسفل الصورة لدمجها مع النص */
+.card-image::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; width: 100%; height: 40%;
+    background: linear-gradient(to top, var(--bg-card), transparent);
+}
+
+.card-details {
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    height: 180px; /* طول ثابت لمنطقة النص لتوحيد حجم الكروت */
+    justify-content: space-between;
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.card-header h3 {
+    font-size: 1.4rem;
+    margin: 0;
+    color: var(--text-main);
+}
+
+.price {
+    color: var(--gold);
+    font-weight: 700;
+    font-size: 1.3rem;
+    white-space: nowrap; /* لمنع السعر من النزول لسطر جديد */
+}
+
+.description {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    margin: 0 0 15px 0;
+    flex-grow: 1; /* يأخذ المساحة المتبقية */
+}
+
+.category-tag {
+    align-self: flex-start;
+    background-color: rgba(200,162,200,0.1);
+    color: var(--gold-dim);
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    border: 1px solid rgba(200,162,200,0.2);
+}
+
+/* --- الفوتر --- */
+footer {
+    text-align: center;
+    padding: 40px;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    border-top: 1px solid rgba(255,255,255,0.05);
+    margin-top: 50px;
+}
+
+/* --- تحسينات الهواتف --- */
+@media (max-width: 768px) {
+    .header-content h1 { font-size: 3rem; }
+    .header-content p { font-size: 1.1rem; }
+    header { height: 60vh; }
+    .container { margin-top: -50px; }
+}

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مقهى النبلاء - تجربة فخمة</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    
+    <header>
+        <div class="overlay">
+            <div class="header-content">
+                <h1>مقهى النبلاء</h1>
+                <div class="separator">☕</div>
+                <p>ملاذُ عشاق القهوة الأصيلة في قلب الجزائر</p>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="menu-header">
+            <h2>القائمة الملكية</h2>
+            <p>اخترنا لك أجود الأصناف بعناية فائقة</p>
+        </div>
+
+        <div class="menu-grid">
+            {% for drink in drinks %}
+            <div class="menu-card">
+                <div class="card-image" style="background-image: url('{{ drink.image_url }}');"></div>
+                <div class="card-details">
+                    <div class="card-header">
+                        <h3>{{ drink.name }}</h3>
+                        <span class="price">{{ drink.price }} DA</span>
+                    </div>
+                    <p class="description">{{ drink.description }}</p>
+                    <span class="category-tag">{{ drink.category }}</span>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 مقهى النبلاء. جميع الحقوق محفوظة.</p>
+    </footer>
+
+</body>
+</html>
